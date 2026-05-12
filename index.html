@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f5b57">
+    <meta name="description" content="Camera-assisted AU/NZ product compliance requirement finder.">
+    <title>ComplyLens ANZ</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup" aria-label="ComplyLens ANZ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img" focusable="false">
+              <path d="M10 15.5c0-3 2.4-5.5 5.5-5.5h17c3 0 5.5 2.4 5.5 5.5v17c0 3-2.4 5.5-5.5 5.5h-17c-3 0-5.5-2.4-5.5-5.5v-17Z"></path>
+              <path d="M16.5 22.8a7.5 7.5 0 1 1 13.6 4.4l4.1 4.1"></path>
+              <path d="M20.3 18.2h7.5M18.2 22h3.5M30 22h-3.5M20.3 25.8h7.5"></path>
+            </svg>
+          </span>
+          <div>
+            <h1>ComplyLens ANZ</h1>
+            <p>Camera-assisted product compliance triage</p>
+          </div>
+        </div>
+        <div class="review-pill">Reviewed 12 May 2026</div>
+      </header>
+
+      <main>
+        <section class="workbench" aria-label="Assessment workspace">
+          <div class="camera-panel">
+            <div class="panel-heading">
+              <h2>Camera</h2>
+              <span id="cameraStatus" class="status-dot">Idle</span>
+            </div>
+
+            <div class="viewfinder">
+              <video id="cameraFeed" autoplay playsinline muted></video>
+              <img id="snapshotPreview" alt="Captured product" hidden>
+              <canvas id="snapshotCanvas" hidden></canvas>
+              <div id="emptyCamera" class="camera-empty">
+                <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <path d="M24 31h9l5-7h20l5 7h9a10 10 0 0 1 10 10v25a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V41a10 10 0 0 1 10-10Z"></path>
+                  <circle cx="48" cy="54" r="15"></circle>
+                  <path d="M70 42h.1"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button id="startCameraBtn" class="primary-btn" type="button">
+                <span class="button-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7.6 6.5H4A2.5 2.5 0 0 0 1.5 9v8A2.5 2.5 0 0 0 4 19.5h16A2.5 2.5 0 0 0 22.5 17V9A2.5 2.5 0 0 0 20 6.5h-3.6L14.5 4Z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                </span>
+                Start
+              </button>
+              <button id="captureBtn" type="button" disabled>
+                <span class="button-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"></path><path d="M8 7l1.5-2h5L16 7"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+                </span>
+                Capture
+              </button>
+              <label class="file-btn">
+                <input id="imageUpload" type="file" accept="image/*" capture="environment">
+                <span class="button-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 15v4h14v-4"></path></svg>
+                </span>
+                Upload
+              </label>
+            </div>
+          </div>
+
+          <form id="assessmentForm" class="input-panel">
+            <div class="panel-heading">
+              <h2>Product Signal</h2>
+              <button id="resetBtn" class="ghost-btn" type="button">Reset</button>
+            </div>
+
+            <label class="field">
+              <span>Detected or confirmed product</span>
+              <input id="productName" name="productName" type="text" placeholder="e.g. phone charger, sunscreen, baby toy" autocomplete="off">
+            </label>
+
+            <label class="field">
+              <span>Notes</span>
+              <textarea id="productNotes" name="productNotes" rows="3" placeholder="Brand, model, use, power source, age range, claims"></textarea>
+            </label>
+
+            <fieldset class="market-grid">
+              <legend>Market</legend>
+              <label><input type="checkbox" name="market" value="AU" checked> Australia</label>
+              <label><input type="checkbox" name="market" value="NZ" checked> New Zealand</label>
+            </fieldset>
+
+            <fieldset class="flags-grid">
+              <legend>Attributes</legend>
+              <label><input type="checkbox" name="flag" value="electrical"> Electrical</label>
+              <label><input type="checkbox" name="flag" value="wireless"> Wireless</label>
+              <label><input type="checkbox" name="flag" value="buttonBattery"> Button battery</label>
+              <label><input type="checkbox" name="flag" value="childProduct"> Child use</label>
+              <label><input type="checkbox" name="flag" value="food"> Food or drink</label>
+              <label><input type="checkbox" name="flag" value="cosmetic"> Cosmetic</label>
+              <label><input type="checkbox" name="flag" value="therapeutic"> Health claim</label>
+              <label><input type="checkbox" name="flag" value="gas"> Gas appliance</label>
+              <label><input type="checkbox" name="flag" value="water"> Water fixture</label>
+              <label><input type="checkbox" name="flag" value="hazardous"> Chemical</label>
+            </fieldset>
+
+            <div class="sample-strip" aria-label="Samples">
+              <button type="button" data-sample="phone charger">Phone charger</button>
+              <button type="button" data-sample="baby toy with button battery">Baby toy</button>
+              <button type="button" data-sample="sunscreen SPF 50 lotion">Sunscreen</button>
+              <button type="button" data-sample="portable gas heater">Gas heater</button>
+              <button type="button" data-sample="shower head">Shower</button>
+            </div>
+
+            <details class="vision-settings">
+              <summary>Vision endpoint</summary>
+              <label class="field">
+                <span>HTTPS endpoint</span>
+                <input id="visionEndpoint" type="url" placeholder="https://example.com/api/identify">
+              </label>
+              <p class="small-note">Expected JSON: label, confidence, tags. Keep API keys on the server.</p>
+            </details>
+
+            <button id="analyseBtn" class="primary-btn wide" type="submit">
+              <span class="button-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12h6"></path><path d="m8 8 4 4-4 4"></path><path d="M14 5h6v14h-6"></path></svg>
+              </span>
+              Analyse
+            </button>
+          </form>
+        </section>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <h2>Requirements</h2>
+              <p id="resultSubhead">Awaiting product signal</p>
+            </div>
+            <button id="exportBtn" class="ghost-btn" type="button" disabled>Export</button>
+          </div>
+
+          <div id="noticeArea" class="notice">
+            This tool is an early triage aid. Confirm product classification, standards, exemptions and dates with the regulator or a qualified compliance professional before supply.
+          </div>
+
+          <div id="matchSummary" class="match-summary" hidden></div>
+          <div id="requirementsOutput" class="requirements-output"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="compliance-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
