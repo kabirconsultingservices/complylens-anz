@@ -17,13 +17,20 @@ const els = {
   exportBtn: document.querySelector("#exportBtn"),
   resultSubhead: document.querySelector("#resultSubhead"),
   matchSummary: document.querySelector("#matchSummary"),
-  output: document.querySelector("#requirementsOutput")
+  output: document.querySelector("#requirementsOutput"),
+  noticeArea: document.querySelector("#noticeArea")
 };
+
+// Store the original disclaimer text so we can restore it after transient notices
+const ORIGINAL_NOTICE = els.noticeArea ? els.noticeArea.textContent : "";
 
 let cameraStream = null;
 let capturedImage = "";
 let latestResult = null;
 let mobileNetModel = null;
+
+// Fix #3 (loadScriptOnce race condition): cache in-flight promises by src
+const scriptPromises = Object.create(null);
 
 const sampleMap = {
   "phone charger": {
@@ -165,27 +172,43 @@ function getContext() {
 
 async function identifyFromImage(context) {
   const endpoint = els.visionEndpoint.value.trim();
+
+  // Fix #1: check barcode FIRST, before MobileNet, so it is never silently ignored
   const barcode = await detectBarcode();
+  if (barcode) {
+    return {
+      source: "barcode",
+      label: context.name || "Barcode-labelled product",
+      confidence: 0.5,
+      tags: inferTags("barcode labelled product")
+    };
+  }
+
+  // Try on-device MobileNet when no endpoint is configured and we have an image
   if (!endpoint && capturedImage) {
     const localVision = await identifyWithMobileNet();
     if (localVision) return localVision;
   }
 
+  // Fall back to manual/context-only when no endpoint or no image
   if (!endpoint || !capturedImage) {
     return {
-      source: barcode ? "barcode" : "manual",
-      label: context.name || (barcode ? "Barcode-labelled product" : "Unconfirmed product"),
-      confidence: barcode ? 0.5 : null,
-      tags: barcode ? inferTags("barcode labelled product") : []
+      source: "manual",
+      label: context.name || "Unconfirmed product",
+      confidence: null,
+      tags: []
     };
   }
 
+  // Call the configured vision endpoint
   try {
+    // Fix #6: downscale image before sending to keep payload small
+    const imageToSend = await resizeImageForEndpoint(capturedImage, 1024);
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        image: capturedImage,
+        image: imageToSend,
         currentLabel: context.name,
         notes: context.notes,
         requestedOutput: {
@@ -212,6 +235,25 @@ async function identifyFromImage(context) {
       tags: []
     };
   }
+}
+
+// Fix #6: resize a data-URL image to max `maxPx` on its longest side before sending
+function resizeImageForEndpoint(dataUrl, maxPx) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxPx / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      resolve(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => resolve(dataUrl); // fallback: send original on error
+    img.src = dataUrl;
+  });
 }
 
 async function identifyWithMobileNet() {
@@ -282,25 +324,26 @@ function inferTags(text) {
   return tests.filter(([, pattern]) => pattern.test(value)).map(([tag]) => tag);
 }
 
+// Fix #3 (loadScriptOnce race condition): return the same promise for concurrent callers
 function loadScriptOnce(src) {
-  return new Promise((resolve, reject) => {
+  if (scriptPromises[src]) return scriptPromises[src];
+  scriptPromises[src] = new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[src="${src}"]`);
     if (existing) {
-      if (existing.dataset.loaded === "true") resolve();
-      else existing.addEventListener("load", resolve, { once: true });
+      if (existing.dataset.loaded === "true") { resolve(); return; }
+      existing.addEventListener("load", resolve, { once: true });
+      existing.addEventListener("error", () => reject(new Error(`Could not load ${src}`)), { once: true });
       return;
     }
     const script = document.createElement("script");
     script.src = src;
     script.async = true;
     script.dataset.loaded = "false";
-    script.onload = () => {
-      script.dataset.loaded = "true";
-      resolve();
-    };
+    script.onload = () => { script.dataset.loaded = "true"; resolve(); };
     script.onerror = () => reject(new Error(`Could not load ${src}`));
     document.head.appendChild(script);
   });
+  return scriptPromises[src];
 }
 
 function rankProfiles(context) {
@@ -325,8 +368,10 @@ function rankProfiles(context) {
     .filter((item) => item.score >= 20 || item.profile.id === "general-consumer")
     .sort((a, b) => b.score - a.score);
 
+  // Fix #4 (rankProfiles undefined push): guard against missing general-consumer profile
   if (!strong.some((item) => item.profile.id === "general-consumer")) {
-    strong.push(scored.find((item) => item.profile.id === "general-consumer"));
+    const gc = scored.find((item) => item.profile.id === "general-consumer");
+    if (gc) strong.push(gc);
   }
   return strong;
 }
@@ -452,10 +497,13 @@ function resetForm() {
   els.emptyCamera.hidden = false;
   capturedImage = "";
   els.form.reset();
+  // Restore endpoint from storage after form.reset() clears it
   els.visionEndpoint.value = localStorage.getItem("visionEndpoint") || "";
   latestResult = null;
   els.exportBtn.disabled = true;
   setCameraStatus("Idle");
+  // Restore the permanent disclaimer text
+  restoreNotice();
   renderEmptyState();
 }
 
@@ -476,12 +524,11 @@ function exportResult() {
   };
   const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
+  // Fix #8: create anchor without appending to DOM
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = `complylens-${Date.now()}.json`;
-  document.body.appendChild(anchor);
   anchor.click();
-  anchor.remove();
   URL.revokeObjectURL(url);
 }
 
@@ -496,9 +543,19 @@ function setCameraStatus(text) {
   els.cameraStatus.textContent = text;
 }
 
+// Fix #5: use a separate transient notice element so the permanent disclaimer is never overwritten.
+// The notice fades back to the disclaimer after 8 seconds.
+let noticeTimer = null;
 function showNotice(message) {
-  const notice = document.querySelector("#noticeArea");
-  notice.textContent = message;
+  if (!els.noticeArea) return;
+  els.noticeArea.textContent = message;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(restoreNotice, 8000);
+}
+
+function restoreNotice() {
+  clearTimeout(noticeTimer);
+  if (els.noticeArea) els.noticeArea.textContent = ORIGINAL_NOTICE;
 }
 
 function addUnique(list, item) {

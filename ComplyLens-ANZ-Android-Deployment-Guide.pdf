@@ -1,0 +1,355 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2754 >>
+stream
+BT /F2 21 Tf 50.00 791.89 Td (Deploy ComplyLens ANZ On An Android Phone) Tj ET
+BT /F1 10.5 Tf 50.00 748.89 Td (This guide shows you how to put ComplyLens ANZ on an Android phone.) Tj ET
+BT /F1 10.5 Tf 50.00 726.89 Td (The app is a Progressive Web App, also called a PWA. That means it can run from a website) Tj ET
+BT /F1 10.5 Tf 50.00 712.89 Td (and install onto your Android home screen like an app. You do not need to build a native) Tj ET
+BT /F1 10.5 Tf 50.00 698.89 Td (Android app for the first deployment.) Tj ET
+BT /F1 10.5 Tf 50.00 676.89 Td (The simplest path is:) Tj ET
+BT /F1 10.2 Tf 60.00 654.89 Td (1. Upload the app files to an HTTPS website.) Tj ET
+BT /F1 10.2 Tf 60.00 638.09 Td (2. Open that website in Android Chrome.) Tj ET
+BT /F1 10.2 Tf 60.00 621.29 Td (3. Install the app to the phone home screen.) Tj ET
+BT /F1 10.5 Tf 50.00 600.49 Td (Important: Android Chrome requires HTTPS for camera access. A normal http:// website may) Tj ET
+BT /F1 10.5 Tf 50.00 586.49 Td (load, but the camera will usually be blocked.) Tj ET
+BT /F2 15 Tf 50.00 550.49 Td (Recommended Beginner Path) Tj ET
+BT /F1 10.5 Tf 50.00 519.49 Td (Use GitHub Pages if you have never hosted a website before and want a free HTTPS link.) Tj ET
+BT /F1 10.5 Tf 50.00 497.49 Td (You do not need to install Git. You can do everything through the GitHub website.) Tj ET
+BT /F2 15 Tf 50.00 461.49 Td (What You Need) Tj ET
+BT /F1 10.2 Tf 60.00 430.49 Td (- A computer with the app folder.) Tj ET
+BT /F1 10.2 Tf 60.00 413.69 Td (- An Android phone with Chrome installed.) Tj ET
+BT /F1 10.2 Tf 60.00 396.89 Td (- A GitHub account.) Tj ET
+BT /F1 10.2 Tf 60.00 380.09 Td (- Internet access.) Tj ET
+BT /F1 10.5 Tf 50.00 359.29 Td (The app folder is:) Tj ET
+BT /F3 8.7 Tf 50.00 335.29 Td (C:\\Users\\faysal.kabir\\Documents\\Codex\\2026-05-12\\build-an-app-that-can-be) Tj ET
+BT /F1 10.5 Tf 50.00 317.79 Td (The important files are:) Tj ET
+BT /F3 8.7 Tf 50.00 293.79 Td (index.html) Tj ET
+BT /F3 8.7 Tf 50.00 282.29 Td (styles.css) Tj ET
+BT /F3 8.7 Tf 50.00 270.79 Td (app.js) Tj ET
+BT /F3 8.7 Tf 50.00 259.29 Td (compliance-data.js) Tj ET
+BT /F3 8.7 Tf 50.00 247.79 Td (manifest.webmanifest) Tj ET
+BT /F3 8.7 Tf 50.00 236.29 Td (service-worker.js) Tj ET
+BT /F3 8.7 Tf 50.00 224.79 Td (icon.svg) Tj ET
+BT /F3 8.7 Tf 50.00 213.29 Td (README.md) Tj ET
+BT /F3 8.7 Tf 50.00 201.79 Td (DEPLOY_ANDROID.md) Tj ET
+BT /F2 15 Tf 50.00 170.29 Td (Option A: Deploy With GitHub Pages) Tj ET
+BT /F1 10.5 Tf 50.00 139.29 Td (This is the easiest complete path if you have never used GitHub.) Tj ET
+BT /F2 12 Tf 50.00 107.29 Td (Step 1: Create A GitHub Account) Tj ET
+BT /F1 10.2 Tf 60.00 82.29 Td (1. Go to:) Tj ET
+BT /F1 8.5 Tf 50.00 32.00 Td (ComplyLens ANZ deployment guide - Page 1 of 7) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3038 >>
+stream
+BT /F3 8.7 Tf 50.00 791.89 Td (https://github.com) Tj ET
+BT /F1 10.2 Tf 60.00 774.39 Td (2. Click Sign up.) Tj ET
+BT /F1 10.2 Tf 60.00 757.59 Td (3. Enter your email address.) Tj ET
+BT /F1 10.2 Tf 60.00 740.79 Td (4. Create a password.) Tj ET
+BT /F1 10.2 Tf 60.00 723.99 Td (5. Choose a username.) Tj ET
+BT /F1 10.2 Tf 60.00 707.19 Td (6. Complete GitHub's verification steps.) Tj ET
+BT /F1 10.2 Tf 60.00 690.39 Td (7. Sign in to GitHub.) Tj ET
+BT /F1 10.5 Tf 50.00 669.59 Td (Your username will become part of your app website address.) Tj ET
+BT /F1 10.5 Tf 50.00 647.59 Td (For example, if your username is faysal-demo and your repository is called complylens-anz,) Tj ET
+BT /F1 10.5 Tf 50.00 633.59 Td (your site will usually be:) Tj ET
+BT /F3 8.7 Tf 50.00 609.59 Td (https://faysal-demo.github.io/complylens-anz/) Tj ET
+BT /F2 12 Tf 50.00 582.09 Td (Step 2: Create A New Repository) Tj ET
+BT /F1 10.5 Tf 50.00 557.09 Td (A repository is just a project folder stored on GitHub.) Tj ET
+BT /F1 10.2 Tf 60.00 535.09 Td (1. After signing in, click the + button near the top-right of GitHub.) Tj ET
+BT /F1 10.2 Tf 60.00 518.29 Td (2. Click New repository.) Tj ET
+BT /F1 10.2 Tf 60.00 501.49 Td (3. In Repository name, enter:) Tj ET
+BT /F3 8.7 Tf 50.00 478.69 Td (complylens-anz) Tj ET
+BT /F1 10.2 Tf 60.00 461.19 Td (4. Choose Public.) Tj ET
+BT /F1 10.5 Tf 50.00 440.39 Td (GitHub Pages is easiest with a public repository. You can use private repositories on some) Tj ET
+BT /F1 10.5 Tf 50.00 426.39 Td (paid plans, but public is simpler for a first deployment.) Tj ET
+BT /F1 10.2 Tf 60.00 404.39 Td (5. Do not worry about the advanced options.) Tj ET
+BT /F1 10.2 Tf 60.00 387.59 Td (6. Click Create repository.) Tj ET
+BT /F2 12 Tf 50.00 356.79 Td (Step 3: Upload The App Files) Tj ET
+BT /F1 10.5 Tf 50.00 331.79 Td (You should now see a mostly empty repository page.) Tj ET
+BT /F1 10.2 Tf 60.00 309.79 Td (1. Click uploading an existing file.) Tj ET
+BT /F1 10.5 Tf 50.00 288.99 Td (If you do not see that link, click Add file and then Upload files.) Tj ET
+BT /F1 10.2 Tf 60.00 266.99 Td (2. Open this folder on your computer:) Tj ET
+BT /F3 8.7 Tf 50.00 244.19 Td (C:\\Users\\faysal.kabir\\Documents\\Codex\\2026-05-12\\build-an-app-that-can-be) Tj ET
+BT /F1 10.2 Tf 60.00 226.69 Td (3. Select these files:) Tj ET
+BT /F3 8.7 Tf 50.00 203.89 Td (index.html) Tj ET
+BT /F3 8.7 Tf 50.00 192.39 Td (styles.css) Tj ET
+BT /F3 8.7 Tf 50.00 180.89 Td (app.js) Tj ET
+BT /F3 8.7 Tf 50.00 169.39 Td (compliance-data.js) Tj ET
+BT /F3 8.7 Tf 50.00 157.89 Td (manifest.webmanifest) Tj ET
+BT /F3 8.7 Tf 50.00 146.39 Td (service-worker.js) Tj ET
+BT /F3 8.7 Tf 50.00 134.89 Td (icon.svg) Tj ET
+BT /F3 8.7 Tf 50.00 123.39 Td (README.md) Tj ET
+BT /F3 8.7 Tf 50.00 111.89 Td (DEPLOY_ANDROID.md) Tj ET
+BT /F1 10.2 Tf 60.00 94.39 Td (4. Drag the selected files into the GitHub upload area.) Tj ET
+BT /F1 10.2 Tf 60.00 77.59 Td (5. Wait until GitHub finishes uploading them.) Tj ET
+BT /F1 8.5 Tf 50.00 32.00 Td (ComplyLens ANZ deployment guide - Page 2 of 7) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2648 >>
+stream
+BT /F1 10.2 Tf 60.00 791.89 Td (6. Scroll down to Commit changes.) Tj ET
+BT /F1 10.2 Tf 60.00 775.09 Td (7. In the message box, type:) Tj ET
+BT /F3 8.7 Tf 50.00 752.29 Td (Initial ComplyLens ANZ app upload) Tj ET
+BT /F1 10.2 Tf 60.00 734.79 Td (8. Click Commit changes.) Tj ET
+BT /F1 10.5 Tf 50.00 713.99 Td (Commit means save this version of the project on GitHub.) Tj ET
+BT /F2 12 Tf 50.00 681.99 Td (Step 4: Turn On GitHub Pages) Tj ET
+BT /F1 10.2 Tf 60.00 656.99 Td (1. In your repository, click Settings.) Tj ET
+BT /F1 10.2 Tf 60.00 640.19 Td (2. In the left menu, click Pages.) Tj ET
+BT /F1 10.2 Tf 60.00 623.39 Td (3. Under Build and deployment, find Source.) Tj ET
+BT /F1 10.2 Tf 60.00 606.59 Td (4. Select Deploy from a branch.) Tj ET
+BT /F1 10.2 Tf 60.00 589.79 Td (5. Under Branch, choose:) Tj ET
+BT /F3 8.7 Tf 50.00 566.99 Td (main) Tj ET
+BT /F1 10.2 Tf 60.00 549.49 Td (6. In the folder dropdown beside it, choose:) Tj ET
+BT /F3 8.7 Tf 50.00 526.69 Td (/ \(root\)) Tj ET
+BT /F1 10.2 Tf 60.00 509.19 Td (7. Click Save.) Tj ET
+BT /F1 10.5 Tf 50.00 488.39 Td (GitHub will now publish your website. This can take one to five minutes the first time.) Tj ET
+BT /F2 12 Tf 50.00 456.39 Td (Step 5: Find Your GitHub Pages URL) Tj ET
+BT /F1 10.5 Tf 50.00 431.39 Td (Stay on the Settings > Pages screen.) Tj ET
+BT /F1 10.5 Tf 50.00 409.39 Td (After a short wait, GitHub should show a message like:) Tj ET
+BT /F3 8.7 Tf 50.00 385.39 Td (Your site is live at https://your-username.github.io/complylens-anz/) Tj ET
+BT /F1 10.5 Tf 50.00 367.89 Td (Open that link on your computer first and check that ComplyLens ANZ loads.) Tj ET
+BT /F1 10.5 Tf 50.00 345.89 Td (If the page shows a 404 error, wait a few more minutes and refresh.) Tj ET
+BT /F2 12 Tf 50.00 313.89 Td (Step 6: Install On Your Android Phone) Tj ET
+BT /F1 10.5 Tf 50.00 288.89 Td (On the Android phone:) Tj ET
+BT /F1 10.2 Tf 60.00 266.89 Td (1. Open Chrome.) Tj ET
+BT /F1 10.2 Tf 60.00 250.09 Td (2. Type or paste your GitHub Pages URL.) Tj ET
+BT /F1 10.2 Tf 60.00 233.29 Td (3. Wait for the app to load.) Tj ET
+BT /F1 10.2 Tf 60.00 216.49 Td (4. Tap the three-dot menu in Chrome.) Tj ET
+BT /F1 10.2 Tf 60.00 199.69 Td (5. Tap Install app.) Tj ET
+BT /F1 10.5 Tf 50.00 178.89 Td (If you do not see Install app, tap Add to Home screen.) Tj ET
+BT /F1 10.2 Tf 60.00 156.89 Td (6. Accept the install prompt.) Tj ET
+BT /F1 10.2 Tf 60.00 140.09 Td (7. Go to your phone home screen.) Tj ET
+BT /F1 10.2 Tf 60.00 123.29 Td (8. Open ComplyLens ANZ.) Tj ET
+BT /F2 12 Tf 50.00 92.49 Td (Step 7: Test The Camera) Tj ET
+BT /F1 8.5 Tf 50.00 32.00 Td (ComplyLens ANZ deployment guide - Page 3 of 7) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2506 >>
+stream
+BT /F1 10.5 Tf 50.00 791.89 Td (Inside the installed app:) Tj ET
+BT /F1 10.2 Tf 60.00 769.89 Td (1. Tap Start.) Tj ET
+BT /F1 10.2 Tf 60.00 753.09 Td (2. Allow camera permission.) Tj ET
+BT /F1 10.2 Tf 60.00 736.29 Td (3. Point the camera at a product.) Tj ET
+BT /F1 10.2 Tf 60.00 719.49 Td (4. Tap Capture.) Tj ET
+BT /F1 10.2 Tf 60.00 702.69 Td (5. Confirm or edit the product name.) Tj ET
+BT /F1 10.2 Tf 60.00 685.89 Td (6. Tick any relevant attributes.) Tj ET
+BT /F1 10.2 Tf 60.00 669.09 Td (7. Tap Analyse.) Tj ET
+BT /F1 10.5 Tf 50.00 648.29 Td (If the camera does not open, check that the address starts with:) Tj ET
+BT /F3 8.7 Tf 50.00 624.29 Td (https://) Tj ET
+BT /F1 10.5 Tf 50.00 606.79 Td (GitHub Pages gives you HTTPS automatically.) Tj ET
+BT /F2 15 Tf 50.00 570.79 Td (Updating The App On GitHub Later) Tj ET
+BT /F1 10.5 Tf 50.00 539.79 Td (Use these steps when you change app files and want the phone to get the latest version.) Tj ET
+BT /F2 12 Tf 50.00 507.79 Td (Step 1: Open The Repository) Tj ET
+BT /F1 10.2 Tf 60.00 482.79 Td (1. Go to:) Tj ET
+BT /F3 8.7 Tf 50.00 459.99 Td (https://github.com) Tj ET
+BT /F1 10.2 Tf 60.00 442.49 Td (2. Sign in.) Tj ET
+BT /F1 10.2 Tf 60.00 425.69 Td (3. Open your complylens-anz repository.) Tj ET
+BT /F2 12 Tf 50.00 394.89 Td (Step 2: Upload Replacement Files) Tj ET
+BT /F1 10.2 Tf 60.00 369.89 Td (1. Click Add file.) Tj ET
+BT /F1 10.2 Tf 60.00 353.09 Td (2. Click Upload files.) Tj ET
+BT /F1 10.2 Tf 60.00 336.29 Td (3. Drag in the changed files from your computer.) Tj ET
+BT /F1 10.2 Tf 60.00 319.49 Td (4. GitHub will ask whether to replace existing files. Continue.) Tj ET
+BT /F1 10.2 Tf 60.00 302.69 Td (5. Scroll to Commit changes.) Tj ET
+BT /F1 10.2 Tf 60.00 285.89 Td (6. Enter a short message, for example:) Tj ET
+BT /F3 8.7 Tf 50.00 263.09 Td (Update compliance guide) Tj ET
+BT /F1 10.2 Tf 60.00 245.59 Td (7. Click Commit changes.) Tj ET
+BT /F2 12 Tf 50.00 214.79 Td (Step 3: Wait For GitHub Pages) Tj ET
+BT /F1 10.5 Tf 50.00 189.79 Td (GitHub Pages usually updates within a few minutes.) Tj ET
+BT /F1 10.5 Tf 50.00 167.79 Td (Open your site again and refresh.) Tj ET
+BT /F1 10.5 Tf 50.00 145.79 Td (If your phone still shows old content, the app cache may be holding the previous version.) Tj ET
+BT /F1 10.5 Tf 50.00 131.79 Td (See the troubleshooting section below.) Tj ET
+BT /F2 15 Tf 50.00 95.79 Td (Option B: Quick Test With A Temporary Secure Link) Tj ET
+BT /F1 8.5 Tf 50.00 32.00 Td (ComplyLens ANZ deployment guide - Page 4 of 7) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2842 >>
+stream
+BT /F1 10.5 Tf 50.00 791.89 Td (Use this when you want to test the current local files without uploading them permanently.) Tj ET
+BT /F2 12 Tf 50.00 759.89 Td (Step 1: Start The Local App) Tj ET
+BT /F1 10.5 Tf 50.00 734.89 Td (Open PowerShell in the project folder and run:) Tj ET
+BT /F3 8.7 Tf 50.00 710.89 Td (cd C:\\Users\\faysal.kabir\\Documents\\Codex\\2026-05-12\\build-an-app-that-can-be) Tj ET
+BT /F3 8.7 Tf 50.00 699.39 Td (node server.mjs) Tj ET
+BT /F1 10.5 Tf 50.00 681.89 Td (The app runs on your computer at:) Tj ET
+BT /F3 8.7 Tf 50.00 657.89 Td (http://localhost:4173) Tj ET
+BT /F2 12 Tf 50.00 630.39 Td (Step 2: Create An HTTPS Tunnel) Tj ET
+BT /F1 10.5 Tf 50.00 605.39 Td (Use a tunnel provider such as Cloudflare Tunnel, ngrok, or a similar service.) Tj ET
+BT /F1 10.5 Tf 50.00 583.39 Td (Point the tunnel to:) Tj ET
+BT /F3 8.7 Tf 50.00 559.39 Td (http://localhost:4173) Tj ET
+BT /F1 10.5 Tf 50.00 541.89 Td (The tunnel service should give you an HTTPS URL.) Tj ET
+BT /F2 12 Tf 50.00 509.89 Td (Step 3: Install On Android) Tj ET
+BT /F1 10.5 Tf 50.00 484.89 Td (On the phone:) Tj ET
+BT /F1 10.2 Tf 60.00 462.89 Td (1. Open the HTTPS tunnel URL in Chrome.) Tj ET
+BT /F1 10.2 Tf 60.00 446.09 Td (2. Use Chrome menu > Install app or Add to Home screen.) Tj ET
+BT /F1 10.2 Tf 60.00 429.29 Td (3. Open the installed app.) Tj ET
+BT /F1 10.2 Tf 60.00 412.49 Td (4. Test the camera.) Tj ET
+BT /F1 10.5 Tf 50.00 391.69 Td (Keep the PowerShell server and tunnel running while you use this test deployment.) Tj ET
+BT /F2 15 Tf 50.00 355.69 Td (Option C: Play Store-Style Android App) Tj ET
+BT /F1 10.5 Tf 50.00 324.69 Td (Use this later if you want a real Android package rather than only a browser-installed) Tj ET
+BT /F1 10.5 Tf 50.00 310.69 Td (PWA.) Tj ET
+BT /F1 10.5 Tf 50.00 288.69 Td (The usual path is a Trusted Web Activity:) Tj ET
+BT /F1 10.2 Tf 60.00 266.69 Td (1. Host the app on HTTPS.) Tj ET
+BT /F1 10.2 Tf 60.00 249.89 Td (2. Confirm the PWA manifest and service worker work.) Tj ET
+BT /F1 10.2 Tf 60.00 233.09 Td (3. Create a Trusted Web Activity wrapper with Bubblewrap or Android Studio.) Tj ET
+BT /F1 10.2 Tf 60.00 216.29 Td (4. Generate an Android App Bundle.) Tj ET
+BT /F1 10.2 Tf 60.00 199.49 Td (5. Sign the bundle.) Tj ET
+BT /F1 10.2 Tf 60.00 182.69 Td (6. Publish through Google Play Console or install directly for testing.) Tj ET
+BT /F1 10.5 Tf 50.00 161.89 Td (The web app still loads from your HTTPS URL, but Android presents it like a native app.) Tj ET
+BT /F1 10.5 Tf 50.00 139.89 Td (For your first deployment, GitHub Pages plus Android Chrome install is much easier.) Tj ET
+BT /F2 15 Tf 50.00 103.89 Td (Production Vision Setup) Tj ET
+BT /F1 10.5 Tf 50.00 72.89 Td (The current app has two image-recognition paths:) Tj ET
+BT /F1 8.5 Tf 50.00 32.00 Td (ComplyLens ANZ deployment guide - Page 5 of 7) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 3084 >>
+stream
+BT /F1 10.2 Tf 60.00 791.89 Td (- Browser-side MobileNet fallback for broad image classification.) Tj ET
+BT /F1 10.2 Tf 60.00 775.09 Td (- A private Vision endpoint for better product recognition.) Tj ET
+BT /F1 10.5 Tf 50.00 754.29 Td (For production, use a private server endpoint. Do not put API keys inside app.js.) Tj ET
+BT /F1 10.5 Tf 50.00 732.29 Td (The app sends this JSON to the endpoint:) Tj ET
+BT /F3 8.7 Tf 50.00 708.29 Td ({) Tj ET
+BT /F3 8.7 Tf 50.00 696.79 Td ("image": "data:image/jpeg;base64,...",) Tj ET
+BT /F3 8.7 Tf 50.00 685.29 Td ("currentLabel": "optional user label",) Tj ET
+BT /F3 8.7 Tf 50.00 673.79 Td ("notes": "optional notes",) Tj ET
+BT /F3 8.7 Tf 50.00 662.29 Td ("requestedOutput": {) Tj ET
+BT /F3 8.7 Tf 50.00 650.79 Td ("label": "short product category",) Tj ET
+BT /F3 8.7 Tf 50.00 639.29 Td ("confidence": "number from 0 to 1",) Tj ET
+BT /F3 8.7 Tf 50.00 627.79 Td ("tags": ["electrical", "wireless", "buttonBattery"]) Tj ET
+BT /F3 8.7 Tf 50.00 616.29 Td (}) Tj ET
+BT /F3 8.7 Tf 50.00 604.79 Td (}) Tj ET
+BT /F1 10.5 Tf 50.00 587.29 Td (The endpoint should return:) Tj ET
+BT /F3 8.7 Tf 50.00 563.29 Td ({) Tj ET
+BT /F3 8.7 Tf 50.00 551.79 Td ("label": "phone charger",) Tj ET
+BT /F3 8.7 Tf 50.00 540.29 Td ("confidence": 0.88,) Tj ET
+BT /F3 8.7 Tf 50.00 528.79 Td ("tags": ["electrical"]) Tj ET
+BT /F3 8.7 Tf 50.00 517.29 Td (}) Tj ET
+BT /F1 10.5 Tf 50.00 499.79 Td (Supported tags are:) Tj ET
+BT /F3 8.7 Tf 50.00 475.79 Td (electrical) Tj ET
+BT /F3 8.7 Tf 50.00 464.29 Td (wireless) Tj ET
+BT /F3 8.7 Tf 50.00 452.79 Td (buttonBattery) Tj ET
+BT /F3 8.7 Tf 50.00 441.29 Td (childProduct) Tj ET
+BT /F3 8.7 Tf 50.00 429.79 Td (food) Tj ET
+BT /F3 8.7 Tf 50.00 418.29 Td (cosmetic) Tj ET
+BT /F3 8.7 Tf 50.00 406.79 Td (therapeutic) Tj ET
+BT /F3 8.7 Tf 50.00 395.29 Td (gas) Tj ET
+BT /F3 8.7 Tf 50.00 383.79 Td (water) Tj ET
+BT /F3 8.7 Tf 50.00 372.29 Td (hazardous) Tj ET
+BT /F2 15 Tf 50.00 340.79 Td (Pre-Deployment Checklist) Tj ET
+BT /F1 10.5 Tf 50.00 309.79 Td (Before using the app for real compliance work:) Tj ET
+BT /F1 10.2 Tf 60.00 287.79 Td (- Host over HTTPS.) Tj ET
+BT /F1 10.2 Tf 60.00 270.99 Td (- Test camera permission on Android Chrome.) Tj ET
+BT /F1 10.2 Tf 60.00 254.19 Td (- Test install from Chrome.) Tj ET
+BT /F1 10.2 Tf 60.00 237.39 Td (- Open once offline to confirm the cached app shell loads.) Tj ET
+BT /F1 10.2 Tf 60.00 220.59 Td (- Confirm the product category manually before relying on output.) Tj ET
+BT /F1 10.2 Tf 60.00 203.79 Td (- Review the compliance rule base regularly.) Tj ET
+BT /F1 10.2 Tf 60.00 186.99 Td (- Replace or self-host the browser-side image model if you do not want CDN dependency.) Tj ET
+BT /F1 10.2 Tf 60.00 170.19 Td (- Add a private vision endpoint for better product identification.) Tj ET
+BT /F1 10.2 Tf 60.00 153.39 Td (- Add a review workflow for compliance professionals before commercial use.) Tj ET
+BT /F2 15 Tf 50.00 118.59 Td (Common Problems) Tj ET
+BT /F2 12 Tf 50.00 77.59 Td (Camera Does Not Open) Tj ET
+BT /F1 8.5 Tf 50.00 32.00 Td (ComplyLens ANZ deployment guide - Page 6 of 7) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2602 >>
+stream
+BT /F1 10.5 Tf 50.00 791.89 Td (Use HTTPS. Android Chrome blocks camera access on normal http:// pages.) Tj ET
+BT /F1 10.5 Tf 50.00 769.89 Td (GitHub Pages uses HTTPS automatically.) Tj ET
+BT /F2 12 Tf 50.00 737.89 Td (GitHub Pages Shows A 404 Page) Tj ET
+BT /F1 10.5 Tf 50.00 712.89 Td (Wait a few minutes and refresh.) Tj ET
+BT /F1 10.5 Tf 50.00 690.89 Td (Then check:) Tj ET
+BT /F1 10.2 Tf 60.00 668.89 Td (- The file is called index.html.) Tj ET
+BT /F1 10.2 Tf 60.00 652.09 Td (- index.html is in the root of the repository, not inside another folder.) Tj ET
+BT /F1 10.2 Tf 60.00 635.29 Td (- Settings > Pages is set to branch main and folder / \(root\).) Tj ET
+BT /F2 12 Tf 50.00 604.49 Td (Phone Opens The Site But Cannot Install It) Tj ET
+BT /F1 10.5 Tf 50.00 579.49 Td (Check that these files are reachable:) Tj ET
+BT /F3 8.7 Tf 50.00 555.49 Td (/manifest.webmanifest) Tj ET
+BT /F3 8.7 Tf 50.00 543.99 Td (/service-worker.js) Tj ET
+BT /F3 8.7 Tf 50.00 532.49 Td (/icon.svg) Tj ET
+BT /F1 10.5 Tf 50.00 514.99 Td (Then reload the page and try Chrome menu > Install app again.) Tj ET
+BT /F2 12 Tf 50.00 482.99 Td (App Shows Old Content After Uploading Changes) Tj ET
+BT /F1 10.5 Tf 50.00 457.99 Td (The app uses a service worker cache.) Tj ET
+BT /F1 10.5 Tf 50.00 435.99 Td (To force phones to get a new version:) Tj ET
+BT /F1 10.2 Tf 60.00 413.99 Td (1. Open service-worker.js.) Tj ET
+BT /F1 10.2 Tf 60.00 397.19 Td (2. Change this line to a new version number:) Tj ET
+BT /F3 8.7 Tf 50.00 374.39 Td (const CACHE_NAME = "complylens-anz-v3";) Tj ET
+BT /F1 10.2 Tf 60.00 356.89 Td (3. Upload the changed service-worker.js to GitHub.) Tj ET
+BT /F1 10.2 Tf 60.00 340.09 Td (4. Wait a few minutes.) Tj ET
+BT /F1 10.2 Tf 60.00 323.29 Td (5. On the phone, close the installed app and reopen it.) Tj ET
+BT /F2 12 Tf 50.00 292.49 Td (Image Detection Is Too Broad) Tj ET
+BT /F1 10.5 Tf 50.00 267.49 Td (MobileNet is a general image classifier. For product compliance, use the Vision endpoint) Tj ET
+BT /F1 10.5 Tf 50.00 253.49 Td (and always keep the user confirmation step.) Tj ET
+BT /F2 12 Tf 50.00 221.49 Td (You Uploaded A Whole Folder And The App Does Not Load) Tj ET
+BT /F1 10.5 Tf 50.00 196.49 Td (GitHub Pages needs index.html at the top level of the published repository.) Tj ET
+BT /F1 10.5 Tf 50.00 174.49 Td (If your repository shows a folder first, and the app files are inside it, move the files) Tj ET
+BT /F1 10.5 Tf 50.00 160.49 Td (up so index.html is visible immediately when you open the repository.) Tj ET
+BT /F1 8.5 Tf 50.00 32.00 Td (ComplyLens ANZ deployment guide - Page 7 of 7) Tj ET
+endstream
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000156 00000 n 
+0000000253 00000 n 
+0000000355 00000 n 
+0000000450 00000 n 
+0000000602 00000 n 
+0000003408 00000 n 
+0000003560 00000 n 
+0000006650 00000 n 
+0000006804 00000 n 
+0000009505 00000 n 
+0000009659 00000 n 
+0000012218 00000 n 
+0000012372 00000 n 
+0000015267 00000 n 
+0000015421 00000 n 
+0000018558 00000 n 
+0000018712 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R >>
+startxref
+21367
+%%EOF

@@ -1,4 +1,6 @@
-const CACHE_NAME = "complylens-anz-v2";
+// Bump this version string whenever you push app changes so existing installs
+// pick up the new files on next launch.
+const CACHE_NAME = "complylens-anz-v3";
 const ASSETS = [
   "./",
   "./index.html",
